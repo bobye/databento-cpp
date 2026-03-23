@@ -205,8 +205,10 @@ const databento::Record* LiveBlocking::NextRecord(std::chrono::milliseconds time
   current_record_ = Record{BufferRecordHeader()};
   const auto bytes_to_consume = current_record_.Size();
   buffer_.ConsumeNoShift(bytes_to_consume);
+  /*
   current_record_ = DbnDecoder::DecodeRecordCompat(
       version_, upgrade_policy_, send_ts_out_, &compat_buffer_, current_record_);
+  */
   return &current_record_;
 }
 
