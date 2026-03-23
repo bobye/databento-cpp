@@ -110,6 +110,14 @@ databento::detail::ScopedFd TcpClient::InitSocket(const std::string& gateway,
   if (fd == -1) {
     throw TcpError{::GetErrNo(), "Failed to create socket"};
   }
+
+  // Request 4 MB. (Note: Linux will automatically double this value for overhead,
+  // so long as it doesn't exceed net.core.rmem_max)
+  int rcv_buf_size = 4 * 1024 * 1024;
+  if (::setsockopt(fd, SOL_SOCKET, SO_RCVBUF, &rcv_buf_size, sizeof(rcv_buf_size)) == -1) {
+    // You can add a print statement here to warn if the OS rejects the size
+  }
+
   ScopedFd scoped_fd{fd};
 
   addrinfo hints{};
